@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <title>Smart Authentication — 3D Activation Hub</title>
+  <!-- put inside <head> -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <meta name="description" content="Smart Authentication — Activation code purchase and account reactivation services with a polished 3D homepage." />
+  <style>
+  /* ---------------- CONFIG - Light + iOS safe ---------------- */
+  :root{
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --muted: #5b6b78;
+    --text: #102027;
+    --accent: #0b84ff;
+    --accent-2: #7b61ff;
+    --price: 149.90;
+    --admin-email: Smartauthenticationchat@gmail.com;
+    --radius: 12px;
+    --shadow: 0 8px 30px rgba(16,32,39,0.04);
+  }
+
+  /* ---------------- Base & iOS niceties ---------------- */
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+    background:radial-gradient(900px 400px at 8% 8%, rgba(11,132,255,0.03), transparent), linear-gradient(180deg,var(--bg) 0%, #eef6ff 100%);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    padding-top:env(safe-area-inset-top);
+  }
+
+  /* ---------------- Header ---------------- */
+  header{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 20px;
+    position:sticky;
+    top:0;
+    z-index:60;
+    backdrop-filter:blur(6px);
+    background:linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6));
+    border-bottom:1px solid rgba(16,32,39,0.03);
+  }
+
+  .logo{width:64px;height:64px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 20px rgba(11,132,255,0.08)}
+  .logo img{width:100%;height:100%;object-fit:cover;display:block}
+  .brand h1{font-size:16px;margin:0}
+  .brand p{margin:0;font-size:13px;color:var(--muted)}
+  nav{display:flex;gap:8px;align-items:center}
+  .btn{background:var(--card);border:1px solid rgba(16,32,39,0.06);padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600;box-shadow:0 6px 18px rgba(16,32,39,0.03)}
+
+  /* ---------------- Layout & hero ---------------- */
+  .container{max-width:1200px;margin:12px auto;padding:0 18px}
+  .hero{display:grid;grid-template-columns:1fr 480px;gap:20px;align-items:start;padding:8px 0 24px}
+  .kicker{display:inline-block;background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:8px 12px;border-radius:999px;color:white;font-weight:700;font-size:13px}
+  .title{font-size:32px;margin:6px 0 8px}
+  .subtitle{color:var(--muted);margin:0 0 12px}
+
+  /* 3D stage */
+  .stage{width:100%;height:320px;display:grid;place-items:center;perspective:1100px}
+  .cube-wrap{width:320px;height:280px;border-radius:14px;background:linear-gradient(180deg,#fff,#fbfdff);display:grid;place-items:center;box-shadow:var(--shadow);transition:transform .9s cubic-bezier(.2,.9,.2,1)}
+  .cube{position:relative;width:92%;height:86%;transform-style:preserve-3d;animation:float 6s ease-in-out infinite}
+  @keyframes float{0%{transform:translateY(0) rotateX(4deg) rotateY(-10deg)}50%{transform:translateY(-12px) rotateX(8deg) rotateY(10deg)}100%{transform:translateY(0) rotateX(4deg) rotateY(-10deg)}}
+  .face{position:absolute;inset:0;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border:1px solid rgba(16,32,39,0.04)}
+  .front h2{margin:0;font-size:18px}
+  .front p{color:var(--muted);margin:8px 0}
+
+  /* dropdown */
+  .select-3d{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);cursor:pointer;border:1px solid rgba(16,32,39,0.04)}
+  .menu-3d{margin-top:10px;padding:8px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);display:none}
+  .menu-3d.open{display:block}
+  .menu-3d a{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px;text-decoration:none;color:var(--text);font-weight:700}
+
+  /* panels */
+  .panel{background:var(--card);border-radius:12px;padding:14px;border:1px solid rgba(16,32,39,0.04);box-shadow:var(--shadow)}
+  .muted{color:var(--muted)}
+  .tiny{font-size:12px;color:var(--muted)}
+
+  /* services list */
+  .service-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+  .service-card{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);cursor:pointer;border:1px solid rgba(16,32,39,0.03);transition:transform .18s,box-shadow .18s}
+  .service-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(16,32,39,0.06)}
+  .service-icon{width:48px;height:48px;border-radius:50%;background-size:cover;background-position:center;flex:0 0 48px;box-shadow:0 4px 12px rgba(0,0,0,0.06)}
+  .service-card .title{font-weight:800}
+
+  /* forms */
+  form{display:grid;gap:12px}
+  label{font-size:13px;color:var(--muted);display:block}
+  input,select,textarea{padding:12px;border-radius:10px;border:1px solid rgba(16,32,39,0.06);background:#fff;color:var(--text);font-size:15px;width:100%}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .primary{padding:12px 16px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;font-weight:700;cursor:pointer}
+
+  /* pages wrapper */
+  #pages > section{display:none;margin-top:8px}
+  #pages > section.active{display:block}
+
+  footer{padding:18px 0;color:var(--muted);font-size:13px}
+
+  /* toast */
+  .sa-toast{position:fixed;right:16px;bottom:18px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;font-weight:700;z-index:99999}
+
+  /* preloader */
+  #sa-preloader{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,#fff,#eef6ff);z-index:99999}
+
+  /* service icon image styles (mobile tweak included) */
+  .service-icon{width:48px;height:48px;border-radius:12px;background-size:cover;background-position:center;background-repeat:no-repeat;flex:0 0 48px;box-shadow:0 4px 16px rgba(0,0,0,0.08);border:1px solid rgba(0,0,0,0.05);background-color:#fff}
+  @media (max-width:680px){ .service-icon{width:42px;height:42px;border-radius:10px;flex:0 0 42px} }
+
+  /* logo small circular */
+  .logo-small{width:70px;height:70px;margin:0 auto;display:flex;justify-content:center;align-items:center}
+  .logo-small img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid #ddd;box-shadow:0 2px 8px rgba(0,0,0,0.12);transition:transform .25s}
+
+  /* responsive */
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;gap:14px}
+    .stage{height:260px}
+    .cube-wrap{width:92%;height:220px}
+    .row{grid-template-columns:1fr}
+    .service-icon{width:42px;height:42px}
+    .logo{width:56px;height:56px}
+  }
+  @media (max-width:520px){
+    .logo{width:48px;height:48px}
+    .title{font-size:22px}
+  }
+
+  /* accessibility */
+  :focus{outline:3px solid rgba(11,132,255,0.12);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){.cube{animation:none!important;transition:none!important}}
+  /* Pure CSS circular logo (no images) */
+.logo-pure{
+  --size: 64px;               /* default size (desktop) */
+  --accent-a: #0b84ff;        /* left accent */
+  --accent-b: #7b61ff;        /* right accent */
+  --core: #ffffff;            /* inner core color */
+  --shadow: 0 8px 24px rgba(11,132,255,0.08);
+
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+  box-shadow: var(--shadow);
+  cursor: default;
+  transition: transform .18s ease, box-shadow .18s ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  outline: none;
+}
+
+/* subtle scale on hover / focus */
+.logo-pure:hover,
+.logo-pure:focus{
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 36px rgba(11,132,255,0.10);
+}
+
+/* inner core circle to create a 'badge' feel */
+.logo-pure::before{
+  content: '';
+  position: absolute;
+  width: calc(var(--size) * 0.78);
+  height: calc(var(--size) * 0.78);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.95), rgba(255,255,255,0.92) 30%, rgba(255,255,255,0.9) 48%, rgba(255,255,255,0.88) 60%);
+  box-shadow: inset 0 2px 10px rgba(0,0,0,0.04);
+  z-index: 1;
+}
+
+/* subtle decorative stripe (pseudo 3D) */
+.logo-pure::after{
+  content:'';
+  position:absolute;
+  width:calc(var(--size) * 0.56);
+  height:calc(var(--size) * 0.12);
+  background: linear-gradient(90deg, rgba(255,255,255,0.65), rgba(255,255,255,0.15));
+  border-radius:6px;
+  top: calc(50% - (var(--size) * 0.06));
+  left: calc(50% - (var(--size) * 0.28));
+  transform: rotate(-12deg);
+  z-index:2;
+  opacity:0.85;
+  pointer-events: none;
+}
+
+/* centered glyph (the letter S). Use Inter for crisp text */
+.logo-glyph{
+  position: relative;
+  z-index: 3;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 800;
+  font-size: calc(var(--size) * 0.46);
+  color: #0b2340; /* dark, readable on white inner core */
+  letter-spacing: -0.02em;
+  display:inline-block;
+  transform: translateY(1px); /* optical centering */
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Optional: small two-tone "S" effect using text-shadow for subtle depth */
+.logo-glyph{
+  text-shadow:
+    0 1px 0 rgba(255,255,255,0.6),     /* top light */
+    0 4px 12px rgba(3,16,40,0.06);     /* soft drop shadow */
+}
+
+/* small header variant */
+.logo-pure--small{ --size: 44px; }
+
+/* extra-small variant */
+.logo-pure--xs{ --size: 36px; }
+
+/* responsive tweaks */
+@media (max-width: 680px){
+  .logo-pure{ --size: 56px; }
+  .logo-pure--small{ --size: 42px; }
+}
+
+/* accessible focus ring (keeps keyboard users happy) */
+.logo-pure:focus{
+  box-shadow: 0 8px 28px rgba(11,132,255,0.10), 0 0 0 4px rgba(11,132,255,0.06);
+  border-radius:50%;
+}
+
+  </style>
+</head>
+<body>
+  <!-- PRELOADER (script hides it) -->
+  <div id="sa-preloader" aria-hidden="false">
+    <div style="text-align:center;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;color:var(--text)">
+      <div style="width:84px;height:84px;border-radius:50%;overflow:hidden;display:grid;place-items:center;margin-bottom:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2))">
+        <img src="logo0.jpg" alt="SA" style="width:72px;height:72px;object-fit:cover;border-radius:50%">
+      </div>
+      <div style="font-weight:700">Smart Authentication</div>
+      <div class="tiny" style="margin-top:6px">Loading......</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="brand">
+      <!-- example usage -->
+<!-- Replace existing logo div with this -->
+<div class="logo-pure" role="img" aria-label="Smart Authentication logo" tabindex="0">
+  <span class="logo-glyph">S</span>
+</div>
+
+
+      <div>
+        <h1>Smart Authentication</h1>
+        <p class="lead">Professional account reactivation & activation codes — secure, fast, and elegant.</p>
+      </div>
+    </div>
+
+    <nav>
+      <button class="btn" id="open-services" aria-expanded="false" aria-controls="menu3d">Services ▾</button>
+      <button class="btn" id="contact-us">Contact</button>
+    </nav>
+  </header>
+
+  <div class="container">
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <div class="kicker">Activation Hub</div>
+          <h2 class="title">Activation codes & professional service reactivation.</h2>
+          <p class="subtitle">Purchase a validated activation code for <strong>$149.90</strong> — payment via bank or crypto. Choose a service below to begin registration.</p>
+
+          <div class="panel">
+            <h3 style="margin-top:0">Quick Actions</h3>
+            <div class="service-list" id="quick-list">
+              <!-- static quick buttons (open their respective static pages) -->
+              <!-- FULL quick-list: all services -->
+              <div class="service-card" data-open="doordash">
+                <div class="service-icon" style="background-image:url('logo1.webp')"></div>
+                <div style="flex:1"><div class="title">DoorDash Reactivation</div><div class="tiny">DoorDash reactivation service</div></div>
+                <div style="font-weight:800">$149.90</div>
+              </div>
+
+              <div class="service-card" data-open="ubereats">
+                <div class="service-icon" style="background-image:url('logo2.jpg')"></div>
+                <div style="flex:1"><div class="title">Uber Eats Reactivation</div><div class="tiny">Uber Eats account reactivation</div></div>
+                <div style="font-weight:800">$149.90</div>
+              </div>
+
+              <div class="service-card" data-open="grubhub">
+                <div class="service-icon" style="background-image:url('logo3.jpg')"></div>
+                <div style="flex:1"><div class="title">GrubHub Reactivation</div><div class="tiny">GrubHub reactivation</div></div>
+                <div style="font-weight:800">$149.90</div>
+              </div>
+
+              <div class="service-card" data-open="lyft">
+                <div class="service-icon" style="background-image:url('logo4.jpg')"></div>
+                <div style="flex:1"><div class="title">Lyft Account Reactivation</div><div class="tiny">Lyft account reactivation</div></div>
+                <div style="font-weight:800">$149.90</div>
+              </div>
+
+              <div class="service-card" data-open="instacart">
+                <div class="service-icon" style="background-image:url('logo5.jpg')"></div>
+                <div style="flex:1"><div class="title">Instacart Reactivation</div><div class="tiny">Instacart reactivation</div></div>
+                <div style="font-weight:800">$149.90</div>
+              </div>
+
+              <div class="service-card" data-open="shipt">
+                <div class="service-icon" style="background-image:url('logo6.jpg')"></div>
+                <div style="flex:1"><div class="title">Shipt Reactivation</div><div class="tiny">Shipt reactivation</div></div>
+                <div style="font-weight:800">$149.90</div>
+              </div>
+
+              <div class="service-card" data-open="uberx">
+                <div class="service-icon" style="background-image:url('logo7.jpg')"></div>
+                <div style="flex:1"><div class="title">Uber X Reactivation</div><div class="tiny">Uber X reactivation</div></div>
+                <div style="font-weight:800">$149.90</div>
+              </div>
+
+            </div>
+            <p class="tiny" style="margin-top:8px">All forms are submitted for manual review. After review you'll receive a professional response within 24 hours.</p>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="panel">
+            <h4 style="margin:0 0 8px">Why Smart Authentication?</h4>
+            <p class="muted">We provide secure, audited activation flows and experienced manual review. No databases — everything is handled manually and securely by our team.</p>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="cube-wrap panel" id="cubeWrap" aria-hidden="true">
+            <div class="cube" id="cube" aria-hidden="true">
+              <div class="face front">
+                <h2>Start an activation</h2>
+                <p>Select a service and open the registration form.</p>
+
+                <div>
+                  <div class="select-3d" id="select3d" role="button" tabindex="0" aria-haspopup="true" aria-controls="menu3d">
+                    <div style="font-weight:800">Choose service</div>
+                    <div style="flex:1"></div>
+                    <div class="caret">▾</div>
+                  </div>
+
+                  <div class="menu3d-wrapper">
+                    <div class="menu-3d" id="menu3d" role="menu" aria-hidden="true">
+                      <a href="#doordash" data-open="doordash"><img src="logo1.webp" alt="" style="width:28px;height:28px;border-radius:6px;margin-right:8px">DoorDash Reactivation</a>
+                      <a href="#ubereats" data-open="ubereats"><img src="logo2.jpg" alt="" style="width:28px;height:28px;border-radius:6px;margin-right:8px">Uber Eats Reactivation</a>
+                      <a href="#grubhub" data-open="grubhub"><img src="logo3.jpg" alt="" style="width:28px;height:28px;border-radius:6px;margin-right:8px">GrubHub Reactivation</a>
+                      <a href="#lyft" data-open="lyft"><img src="logo4.jpg"" style="width:28px;height:28px;border-radius:6px;margin-right:8px">Lyft Account Reactivation</a>
+                      <a href="#instacart" data-open="instacart"><img src="logo5.jpg" alt="" style="width:28px;height:28px;border-radius:6px;margin-right:8px">Instacart Reactivation</a>
+                      <a href="#shipt" data-open="shipt"><img src="logo6.jpg" alt="" style="width:28px;height:28px;border-radius:6px;margin-right:8px">Shipt Reactivation</a>
+                      <a href="#uberx" data-open="uberx"><img src="logo7.jpg" alt="" style="width:28px;height:28px;border-radius:6px;margin-right:8px">Uber X Reactivation</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="face right" aria-hidden="true"></div>
+              <div class="face left" aria-hidden="true"></div>
+              <div class="face top" aria-hidden="true"></div>
+              <div class="face bottom" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== REGISTRATION PAGES (STATIC HTML) ==================== -->
+      <section style="padding:0 0 40px">
+        <div id="pages" class="pages-wrapper">
+
+          <!-- DoorDash -->
+          <section id="page-doordash" class="panel-page" aria-labelledby="doordash-title">
+            <div class="panel">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="width:56px;height:56px;border-radius:12px;overflow:hidden;border:1px solid rgba(16,32,39,0.04)"><img src="logo1.webp" alt="doordash" style="width:100%;height:100%;object-fit:cover"></div>
+                <div><h3 id="doordash-title" style="margin:0">DoorDash Reactivation</h3><div class="tiny">DoorDash reactivation — price $149.90</div></div>
+              </div>
+
+              <div style="height:12px"></div>
+
+              <form class="reg-form" data-service="DoorDash" autocomplete="on">
+                <label>Full name<input name="name" required placeholder="Full name"></label>
+                <label>Email address<input type="email" name="email" required placeholder="email@domain.com"></label>
+                <div class="row">
+                  <label>Phone number<input name="phone" required placeholder="+1 555 000 000"></label>
+                  <label>Location<input name="location" required placeholder="City, Country"></label>
+                </div>
+                <label>Payment method
+                  <select name="payment_method"><option value="bank">Bank</option><option value="crypto">Crypto</option></select>
+                </label>
+                <label>Activation code (optional)<input name="activation_code" placeholder="Optional"></label>
+                <label>Notes / Additional Details<textarea name="notes" rows="4" placeholder="Anything else we should know?"></textarea></label>
+
+                <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+                  <div class="muted">Price: <strong>$149.90</strong></div>
+                  <button type="submit" class="primary">Submit for Review</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- Uber Eats -->
+          <section id="page-ubereats" class="panel-page" aria-labelledby="ubereats-title">
+            <div class="panel">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="width:56px;height:56px;border-radius:12px;overflow:hidden;border:1px solid rgba(16,32,39,0.04)"><img src="logo2.jpg" alt="ubereats" style="width:100%;height:100%;object-fit:cover"></div>
+                <div><h3 id="ubereats-title" style="margin:0">Uber Eats Reactivation</h3><div class="tiny">Uber Eats reactivation — price $149.90</div></div>
+              </div>
+
+              <div style="height:12px"></div>
+
+              <form class="reg-form" data-service="Uber Eats" autocomplete="on">
+                <label>Full name<input name="name" required placeholder="Full name"></label>
+                <label>Email address<input type="email" name="email" required placeholder="email@domain.com"></label>
+                <div class="row">
+                  <label>Phone number<input name="phone" required placeholder="+1 555 000 000"></label>
+                  <label>Location<input name="location" required placeholder="City, Country"></label>
+                </div>
+                <label>Payment method
+                  <select name="payment_method"><option value="bank">Bank</option><option value="crypto">Crypto</option></select>
+                </label>
+                <label>Activation code (optional)<input name="activation_code" placeholder="Optional"></label>
+                <label>Notes / Additional Details<textarea name="notes" rows="4" placeholder="Anything else we should know?"></textarea></label>
+
+                <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+                  <div class="muted">Price: <strong>$149.90</strong></div>
+                  <button type="submit" class="primary">Submit for Review</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- GrubHub -->
+          <section id="page-grubhub" class="panel-page" aria-labelledby="grubhub-title">
+            <div class="panel">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="width:56px;height:56px;border-radius:12px;overflow:hidden;border:1px solid rgba(16,32,39,0.04)"><img src="logo3.jpg" alt="grubhub" style="width:100%;height:100%;object-fit:cover"></div>
+                <div><h3 id="grubhub-title" style="margin:0">GrubHub Reactivation</h3><div class="tiny">GrubHub reactivation — price $149.90</div></div>
+              </div>
+
+              <div style="height:12px"></div>
+
+              <form class="reg-form" data-service="GrubHub" autocomplete="on">
+                <label>Full name<input name="name" required placeholder="Full name"></label>
+                <label>Email address<input type="email" name="email" required placeholder="email@domain.com"></label>
+                <div class="row">
+                  <label>Phone number<input name="phone" required placeholder="+1 555 000 000"></label>
+                  <label>Location<input name="location" required placeholder="City, Country"></label>
+                </div>
+                <label>Payment method
+                  <select name="payment_method"><option value="bank">Bank</option><option value="crypto">Crypto</option></select>
+                </label>
+                <label>Activation code (optional)<input name="activation_code" placeholder="Optional"></label>
+                <label>Notes / Additional Details<textarea name="notes" rows="4" placeholder="Anything else we should know?"></textarea></label>
+
+                <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+                  <div class="muted">Price: <strong>$149.90</strong></div>
+                  <button type="submit" class="primary">Submit for Review</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- Lyft -->
+          <section id="page-lyft" class="panel-page" aria-labelledby="lyft-title">
+            <div class="panel">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="width:56px;height:56px;border-radius:12px;overflow:hidden;border:1px solid rgba(16,32,39,0.04)"><img src="logo4.jpg" alt="lyft" style="width:100%;height:100%;object-fit:cover"></div>
+                <div><h3 id="lyft-title" style="margin:0">Lyft Account Reactivation</h3><div class="tiny">Lyft reactivation — price $149.90</div></div>
+              </div>
+
+              <div style="height:12px"></div>
+
+              <form class="reg-form" data-service="Lyft" autocomplete="on">
+                <label>Full name<input name="name" required placeholder="Full name"></label>
+                <label>Email address<input type="email" name="email" required placeholder="email@domain.com"></label>
+                <div class="row">
+                  <label>Phone number<input name="phone" required placeholder="+1 555 000 000"></label>
+                  <label>Location<input name="location" required placeholder="City, Country"></label>
+                </div>
+                <label>Payment method
+                  <select name="payment_method"><option value="bank">Bank</option><option value="crypto">Crypto</option></select>
+                </label>
+                <label>Activation code (optional)<input name="activation_code" placeholder="Optional"></label>
+                <label>Notes / Additional Details<textarea name="notes" rows="4" placeholder="Anything else we should know?"></textarea></label>
+
+                <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+                  <div class="muted">Price: <strong>$149.90</strong></div>
+                  <button type="submit" class="primary">Submit for Review</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- Instacart -->
+          <section id="page-instacart" class="panel-page" aria-labelledby="instacart-title">
+            <div class="panel">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="width:56px;height:56px;border-radius:12px;overflow:hidden;border:1px solid rgba(16,32,39,0.04)"><img src="logo5.jpg" alt="instacart" style="width:100%;height:100%;object-fit:cover"></div>
+                <div><h3 id="instacart-title" style="margin:0">Instacart Reactivation</h3><div class="tiny">Instacart reactivation — price $149.90</div></div>
+              </div>
+
+              <div style="height:12px"></div>
+
+              <form class="reg-form" data-service="Instacart" autocomplete="on">
+                <label>Full name<input name="name" required placeholder="Full name"></label>
+                <label>Email address<input type="email" name="email" required placeholder="email@domain.com"></label>
+                <div class="row">
+                  <label>Phone number<input name="phone" required placeholder="+1 555 000 000"></label>
+                  <label>Location<input name="location" required placeholder="City, Country"></label>
+                </div>
+                <label>Payment method
+                  <select name="payment_method"><option value="bank">Bank</option><option value="crypto">Crypto</option></select>
+                </label>
+                <label>Activation code (optional)<input name="activation_code" placeholder="Optional"></label>
+                <label>Notes / Additional Details<textarea name="notes" rows="4" placeholder="Anything else we should know?"></textarea></label>
+
+                <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+                  <div class="muted">Price: <strong>$149.90</strong></div>
+                  <button type="submit" class="primary">Submit for Review</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- Shipt -->
+          <section id="page-shipt" class="panel-page" aria-labelledby="shipt-title">
+            <div class="panel">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="width:56px;height:56px;border-radius:12px;overflow:hidden;border:1px solid rgba(16,32,39,0.04)"><img src="logo6.jpg" alt="shipt" style="width:100%;height:100%;object-fit:cover"></div>
+                <div><h3 id="shipt-title" style="margin:0">Shipt Reactivation</h3><div class="tiny">Shipt reactivation — price $149.90</div></div>
+              </div>
+
+              <div style="height:12px"></div>
+
+              <form class="reg-form" data-service="Shipt" autocomplete="on">
+                <label>Full name<input name="name" required placeholder="Full name"></label>
+                <label>Email address<input type="email" name="email" required placeholder="email@domain.com"></label>
+                <div class="row">
+                  <label>Phone number<input name="phone" required placeholder="+1 555 000 000"></label>
+                  <label>Location<input name="location" required placeholder="City, Country"></label>
+                </div>
+                <label>Payment method
+                  <select name="payment_method"><option value="bank">Bank</option><option value="crypto">Crypto</option></select>
+                </label>
+                <label>Activation code (optional)<input name="activation_code" placeholder="Optional"></label>
+                <label>Notes / Additional Details<textarea name="notes" rows="4" placeholder="Anything else we should know?"></textarea></label>
+
+                <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+                  <div class="muted">Price: <strong>$149.90</strong></div>
+                  <button type="submit" class="primary">Submit for Review</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- Uber X -->
+          <section id="page-uberx" class="panel-page" aria-labelledby="uberx-title">
+            <div class="panel">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="width:56px;height:56px;border-radius:12px;overflow:hidden;border:1px solid rgba(16,32,39,0.04)"><img src="logo7.jpg" alt="uberx" style="width:100%;height:100%;object-fit:cover"></div>
+                <div><h3 id="uberx-title" style="margin:0">Uber X Reactivation</h3><div class="tiny">Uber X reactivation — price $149.90</div></div>
+              </div>
+
+              <div style="height:12px"></div>
+
+              <form class="reg-form" data-service="Uber X" autocomplete="on">
+                <label>Full name<input name="name" required placeholder="Full name"></label>
+                <label>Email address<input type="email" name="email" required placeholder="email@domain.com"></label>
+                <div class="row">
+                  <label>Phone number<input name="phone" required placeholder="+1 555 000 000"></label>
+                  <label>Location<input name="location" required placeholder="City, Country"></label>
+                </div>
+                <label>Payment method
+                  <select name="payment_method"><option value="bank">Bank</option><option value="crypto">Crypto</option></select>
+                </label>
+                <label>Activation code (optional)<input name="activation_code" placeholder="Optional"></label>
+                <label>Notes / Additional Details<textarea name="notes" rows="4" placeholder="Anything else we should know?"></textarea></label>
+
+                <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+                  <div class="muted">Price: <strong>$149.90</strong></div>
+                  <button type="submit" class="primary">Submit for Review</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px">
+        <div>© Smart Authentication — Professional Activations</div>
+        <div class="tiny">Price per activation: <strong>$149.90</strong> • Methods: Bank or Crypto</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SCRIPT: UI + submission handling -->
+  <script>
+  (function(){
+    'use strict';
+
+    const ADMIN_EMAIL = 'Smartauthenticationchat@gmail.com';
+    const PDF_PREFIX = 'activation-request';
+
+    // Helpers: hide preloader safely
+    const PRE = document.getElementById('sa-preloader');
+    function hidePreloader(){
+      try{
+        if(PRE){
+          PRE.style.opacity='0';
+          PRE.style.visibility='hidden';
+          PRE.style.pointerEvents='none';
+          PRE.setAttribute('aria-hidden','true');
+        }
+      }catch(e){
+        console.warn('hidePreloader error', e);
+      }
+    }
+    document.addEventListener('DOMContentLoaded', ()=>setTimeout(hidePreloader,200));
+    window.addEventListener('load', ()=>setTimeout(hidePreloader,300));
+    window.addEventListener('error', ()=>hidePreloader());
+    window.addEventListener('unhandledrejection', ()=>hidePreloader());
+    setTimeout(()=>{ if(PRE && PRE.style.visibility !== 'hidden') hidePreloader(); },7000);
+
+    // Utility: open a page section
+    function openPageById(id){
+      document.querySelectorAll('#pages > section').forEach(s=>s.classList.remove('active'));
+      const el = document.getElementById('page-' + id);
+      if(el){
+        el.classList.add('active');
+        // ensure the top of the chosen section is visible
+        setTimeout(()=> el.scrollIntoView({behavior:'smooth', block:'start'}), 80);
+      }
+    }
+
+    // Wire quick-list clicks
+    document.querySelectorAll('.service-card[data-open]').forEach(card=>{
+      card.addEventListener('click', ()=> openPageById(card.getAttribute('data-open')));
+    });
+
+    // Wire menu anchors
+    document.querySelectorAll('#menu3d [data-open]').forEach(a=>{
+      a.addEventListener('click', (ev)=>{
+        ev.preventDefault();
+        const id = a.getAttribute('data-open');
+        if(id) openPageById(id);
+        const menu = document.getElementById('menu3d');
+        if(menu) menu.classList.remove('open');
+      });
+    });
+
+    // Toggle services menu
+    const openBtn = document.getElementById('open-services');
+    const select3d = document.getElementById('select3d');
+    const menu3d = document.getElementById('menu3d');
+    if(openBtn){
+      openBtn.addEventListener('click', ()=>{
+        if(menu3d) {
+          const now = !menu3d.classList.contains('open');
+          menu3d.classList.toggle('open', now);
+          openBtn.setAttribute('aria-expanded', String(now));
+        }
+      });
+    }
+    if(select3d){
+      select3d.addEventListener('click', ()=>{ if(menu3d) menu3d.classList.toggle('open'); });
+      select3d.addEventListener('keypress', (e)=>{ if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if(menu3d) menu3d.classList.toggle('open'); }});
+    }
+
+    // contact button: open Gmail compose (with mailto fallback)
+    const contactBtn = document.getElementById('contact-us');
+    if(contactBtn){
+      contactBtn.addEventListener('click', ()=>{
+        const subject = 'General inquiry — Smart Authentication';
+        const body = encodeURIComponent('Hello,%0D%0A%0D%0AI would like to contact the Smart Authentication team regarding: ' + subject + '%0D%0A%0D%0ARegards,%0D%0A[Your name]');
+        const gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(ADMIN_EMAIL)+'&su='+encodeURIComponent(subject)+'&body='+body;
+        const w = window.open(gmailUrl, '_blank');
+        if(!w) window.location.href = 'mailto:'+ADMIN_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+body;
+      });
+    }
+
+    // dynamic jsPDF loader
+    function loadJsPDF(){
+      return new Promise((resolve,reject)=>{
+        if(window.jspdf && (window.jspdf.jsPDF || window.jspdf.default)) return resolve(window.jspdf);
+        const s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+        s.onload = ()=> resolve(window.jspdf);
+        s.onerror = (e)=> reject(e);
+        document.head.appendChild(s);
+      });
+    }
+
+    // format price helper
+    function formatPrice(){ try{ const p = getComputedStyle(document.documentElement).getPropertyValue('--price'); return '$' + (parseFloat(p) || 149.90).toFixed(2);}catch(e){ return '$149.90'; } }
+
+    // Better jsPDF ctor getter
+    function getJsPDFCtor(){
+      if(!window.jspdf) return null;
+      return window.jspdf.jsPDF || window.jspdf.default || window.jspdf;
+    }
+
+    // form submission for all .reg-form
+    document.addEventListener('submit', async (ev)=>{
+      if(!ev.target.matches('.reg-form')) return;
+      ev.preventDefault();
+      const form = ev.target;
+      const fd = new FormData(form);
+      const payload = { service: form.dataset.service || 'Unknown', price: formatPrice() };
+      fd.forEach((v,k)=>payload[k]=v);
+
+      if(!payload.name || !payload.email){ alert('Please provide name and email.'); return; }
+
+      // create PDF (try jsPDF)
+      let filename = '';
+      try{
+        await loadJsPDF();
+        const jsPDFCtor = getJsPDFCtor();
+        if(!jsPDFCtor) throw new Error('jsPDF ctor not found');
+        const doc = new jsPDFCtor();
+        doc.setFontSize(14); doc.text('Smart Authentication — Activation Request', 14, 18);
+        doc.setFontSize(11);
+        let y = 30;
+        doc.text(`Service: ${payload.service}`, 14, y); y+=8;
+        doc.text(`Price: ${payload.price}`, 14, y); y+=8;
+        ['name','email','phone','location','payment_method','activation_code','notes'].forEach(k=>{
+          if(payload[k]){
+            const lines = doc.splitTextToSize(`${k.replace('_',' ')}: ${payload[k]}`, 170);
+            doc.text(lines, 14, y);
+            y += (lines.length * 6) + 4;
+          }
+        });
+        doc.text('Generated by Smart Authentication portal.', 14, y+8);
+        filename = `${PDF_PREFIX}-${payload.service.replace(/\s+/g,'-')}-${Date.now()}.pdf`;
+        // Save triggers a download
+        doc.save(filename);
+      }catch(err){
+        console.warn('PDF error, falling back to JSON', err);
+        const blob = new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+        filename = `${PDF_PREFIX}-${payload.service.replace(/\s+/g,'-')}-${Date.now()}.json`;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      }
+
+      // build email body and open Gmail compose (mailto fallback)
+      const subject = `Activation request — ${payload.service} — ${payload.name || ''}`;
+      const bodyLines = [];
+      bodyLines.push(`Service: ${payload.service}`);
+      bodyLines.push(`Price: ${payload.price}`);
+      ['name','email','phone','location','payment_method','activation_code','notes'].forEach(k=>{ if(payload[k]) bodyLines.push(`${k.replace('_',' ')}: ${payload[k]}`) });
+      bodyLines.push('');
+      bodyLines.push('---');
+      bodyLines.push('This request was generated via Smart Authentication portal. A copy has been downloaded locally; attach it to the email if you want to include it. We will respond within 24 hours.');
+      const body = encodeURIComponent(bodyLines.join('\n'));
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ADMIN_EMAIL)}&su=${encodeURIComponent(subject)}&body=${body}`;
+      const newWin = window.open(gmailUrl, '_blank');
+      if(!newWin) window.location.href = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${body}`;
+
+      // small toast & reset
+      const t = document.createElement('div'); t.className='sa-toast'; t.textContent='PDF saved. Gmail compose opened — attach file if needed.'; document.body.appendChild(t);
+      setTimeout(()=>t.remove(),6500);
+      form.reset();
+    });
+
+    // Open pages by data-open attributes (keyboard accessible)
+    document.querySelectorAll('[data-open]').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        const id = btn.getAttribute('data-open');
+        if(id) openPageById(id);
+      });
+    });
+
+    // close menu on click outside
+    document.addEventListener('click', (e)=>{
+      const menu = document.getElementById('menu3d');
+      const sel = document.getElementById('select3d');
+      if(menu && sel && !menu.contains(e.target) && !sel.contains(e.target)) menu.classList.remove('open');
+    });
+
+    // deep link support
+    if(location.hash){
+      const slug = location.hash.replace('#','');
+      if(slug) setTimeout(()=> openPageById(slug), 300);
+    }
+  })();
+  </script>
+</body>
+</html>
